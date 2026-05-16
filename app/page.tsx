@@ -18,7 +18,6 @@ export default function Page() {
           <nav className="hidden md:flex items-center gap-7 text-sm text-slate-700">
             <a href="#services" className="hover:text-pool-800 transition">Services</a>
             <a href="#about" className="hover:text-pool-800 transition">About</a>
-            <a href="#work" className="hover:text-pool-800 transition">Work</a>
             <a href="#contact" className="hover:text-pool-800 transition">Quote</a>
           </nav>
           <a
@@ -63,12 +62,8 @@ export default function Page() {
           </div>
 
           <div className="md:col-span-5 anim-settle relative" style={{ ['--anim-delay' as any]: '500ms' }}>
-            <div className="photo-card">
-              <img
-                src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=80"
-                alt="Clean pool water"
-                className="block w-full h-[420px] object-cover"
-              />
+            <div className="photo-card h-[420px]">
+              <RyanPoolHero />
             </div>
             {/* Droplets */}
             <span className="droplet" style={{ top: '-4px', left: '20%', animationDelay: '0s' }} />
@@ -156,55 +151,19 @@ export default function Page() {
       {/* ── Ryan and his daughter ── */}
       <section className="bg-cream">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 grid md:grid-cols-12 gap-12 items-center">
-          <div className="md:col-span-5">
+          <div className="md:col-span-7">
             <div data-reveal className="eyebrow">Family Operation</div>
-            <h2 data-reveal className="mt-3 font-display font-extrabold text-4xl text-slate-900 leading-tight">
+            <h2 data-reveal className="mt-3 font-display font-extrabold text-4xl md:text-5xl text-slate-900 leading-tight">
               Ryan and his daughter.
             </h2>
-            <p data-reveal className="mt-6 text-slate-500 leading-relaxed max-w-md">
+            <p data-reveal className="mt-6 text-slate-500 leading-relaxed max-w-lg text-lg">
               Customers know us by name — Ryan and his daughter, on the same
               schedule, every week. It&apos;s a small operation and that&apos;s the
               point. You always know who&apos;s coming.
             </p>
           </div>
-          <div data-reveal className="md:col-span-7 photo-card">
-            <img
-              src="https://images.unsplash.com/photo-1572839041207-08be3a64db4d?auto=format&fit=crop&w=900&q=80"
-              alt="Pool deck"
-              className="block w-full h-80 object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Recent Work ── */}
-      <section id="work" className="bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-20 md:py-24">
-          <div className="flex items-end justify-between flex-wrap gap-4">
-            <div>
-              <div data-reveal className="eyebrow">Recent Work</div>
-              <h2 data-reveal className="mt-3 font-display font-extrabold text-4xl md:text-5xl text-slate-900">
-                Some pools and some patios.
-              </h2>
-            </div>
-          </div>
-
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {[
-              { src: 'https://images.unsplash.com/photo-1601990297569-fc31fce1ae22?auto=format&fit=crop&w=700&q=80', t: 'Weekly customer', c: 'Spring Hill' },
-              { src: 'https://images.unsplash.com/photo-1545486332-9e0999c535b2?auto=format&fit=crop&w=700&q=80', t: 'Driveway pressure wash', c: 'Hudson' },
-              { src: 'https://images.unsplash.com/photo-1572276596237-5db2c3e16c5d?auto=format&fit=crop&w=700&q=80', t: 'Pool deck refresh', c: 'Brooksville' },
-            ].map((p, i) => (
-              <figure key={p.t} data-reveal style={{ ['--reveal-delay' as any]: `${i * 120}ms` }}>
-                <div className="photo-card">
-                  <img src={p.src} alt={`${p.t} in ${p.c}`} className="block w-full h-72 object-cover" />
-                </div>
-                <figcaption className="mt-3 flex items-center justify-between text-sm">
-                  <span className="font-display font-semibold text-slate-900">{p.t}</span>
-                  <span className="text-slate-500">{p.c}</span>
-                </figcaption>
-              </figure>
-            ))}
+          <div data-reveal className="md:col-span-5 h-72">
+            <RyanDeckScene />
           </div>
         </div>
       </section>
@@ -222,12 +181,15 @@ export default function Page() {
               surrounding neighborhoods.
             </p>
           </div>
-          <div data-reveal className="md:col-span-7 maphatch h-72 rounded-xl border border-slate-700/15 relative">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="bg-white px-5 py-2.5 rounded-lg border border-slate-700/15 font-display font-semibold text-slate-900">
-                Hernando · Pasco · FL
-              </div>
-            </div>
+          <div data-reveal className="md:col-span-7 h-72 rounded-xl border border-slate-700/15 relative overflow-hidden bg-cream-200">
+            <iframe
+              src="https://maps.google.com/maps?q=Spring+Hill,+FL&z=10&output=embed"
+              className="block w-full h-full"
+              style={{ border: 0, filter: 'saturate(0.85) contrast(0.95)' }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Ryan's Pool Cleaning service area — Hernando & Pasco counties, FL"
+            />
           </div>
         </div>
       </section>
@@ -279,6 +241,163 @@ export default function Page() {
         </div>
       </footer>
     </main>
+  );
+}
+
+/**
+ * Hero illustration: a clean pool surface with sun sparkles and a brush.
+ * Pool blue palette + sand accent.
+ */
+function RyanPoolHero() {
+  return (
+    <svg
+      viewBox="0 0 600 420"
+      preserveAspectRatio="xMidYMid slice"
+      className="block w-full h-full"
+      role="img"
+      aria-label="A clean pool maintained on a weekly schedule"
+    >
+      <defs>
+        <linearGradient id="ry-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"  stopColor="#7AB1D1" />
+          <stop offset="60%" stopColor="#3E88B5" />
+          <stop offset="100%" stopColor="#2A6587" />
+        </linearGradient>
+        <linearGradient id="ry-deck" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#E9E2CC" />
+          <stop offset="100%" stopColor="#C9B796" />
+        </linearGradient>
+        <radialGradient id="ry-sun" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stopColor="#F7F8F9" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#F7F8F9" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* sand deck */}
+      <rect width="600" height="60" fill="url(#ry-deck)" />
+      {/* deck joints */}
+      <line x1="0" y1="20" x2="600" y2="20" stroke="rgba(43,58,71,0.15)" strokeWidth="1" />
+      <line x1="0" y1="40" x2="600" y2="40" stroke="rgba(43,58,71,0.15)" strokeWidth="1" />
+
+      {/* pool edge */}
+      <rect x="0" y="55" width="600" height="8" fill="#2B3A47" opacity="0.4" />
+
+      {/* water */}
+      <rect x="0" y="63" width="600" height="357" fill="url(#ry-water)" />
+
+      {/* sun glare */}
+      <ellipse cx="430" cy="180" rx="160" ry="80" fill="url(#ry-sun)" />
+
+      {/* sparkles */}
+      <g fill="#F7F8F9" opacity="0.85">
+        <circle cx="380" cy="160" r="2.5" />
+        <circle cx="420" cy="190" r="3" />
+        <circle cx="470" cy="170" r="2" />
+        <circle cx="450" cy="220" r="2.5" />
+        <circle cx="500" cy="195" r="2" />
+        <circle cx="350" cy="200" r="1.5" />
+        <path d="M 410 150 L 411 154 L 415 155 L 411 156 L 410 160 L 409 156 L 405 155 L 409 154 Z" />
+        <path d="M 480 230 L 481 233 L 484 234 L 481 235 L 480 238 L 479 235 L 476 234 L 479 233 Z" />
+      </g>
+
+      {/* ripple lines */}
+      <g stroke="#F7F8F9" fill="none" opacity="0.3" strokeWidth="1.2">
+        <path d="M 80 110 Q 130 105 180 110 Q 230 115 280 110" />
+        <path d="M 50 160 Q 120 155 200 160 Q 280 165 350 160" />
+        <path d="M 100 240 Q 180 235 260 240 Q 340 245 420 240" />
+        <path d="M 80 310 Q 200 305 320 310 Q 440 315 540 310" />
+        <path d="M 40 370 Q 160 365 280 370 Q 400 375 520 370" />
+      </g>
+
+      {/* TELESCOPIC POOL BRUSH leaning in from the left */}
+      <g>
+        {/* pole */}
+        <line x1="40" y1="40" x2="280" y2="280" stroke="#586675" strokeWidth="5" strokeLinecap="round" />
+        <line x1="42" y1="40" x2="282" y2="280" stroke="#8A95A3" strokeWidth="1.5" />
+        {/* brush head — at the water */}
+        <g transform="translate(280, 280) rotate(-45)">
+          <rect x="-30" y="-6" width="60" height="14" rx="3" fill="#2B3A47" />
+          {/* bristles */}
+          {Array.from({ length: 12 }).map((_, i) => (
+            <line key={i} x1={-28 + i * 5} y1="8" x2={-28 + i * 5} y2="22" stroke="#586675" strokeWidth="1.5" />
+          ))}
+        </g>
+      </g>
+
+      {/* a few mosaic tiles at pool bottom edge — premium touch */}
+      <g transform="translate(0, 405)">
+        {Array.from({ length: 24 }).map((_, i) => (
+          <rect key={i} x={i * 26} y="0" width="22" height="12" fill={i % 3 === 0 ? '#347597' : i % 3 === 1 ? '#3E88B5' : '#7AB1D1'} opacity="0.85" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * "Ryan and his daughter" scene illustration: clean pool deck with two folded chairs.
+ * Suggests a freshly-pressure-washed deck without showing people.
+ */
+function RyanDeckScene() {
+  return (
+    <svg viewBox="0 0 400 288" preserveAspectRatio="xMidYMid slice" className="block w-full h-full rounded-xl" role="img" aria-label="A freshly pressure-washed pool deck">
+      <defs>
+        <linearGradient id="rd-deck-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"  stopColor="#F1ECDE" />
+          <stop offset="55%" stopColor="#E9E2CC" />
+          <stop offset="100%" stopColor="#D7CBA8" />
+        </linearGradient>
+        <linearGradient id="rd-pool" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3E88B5" />
+          <stop offset="100%" stopColor="#2A6587" />
+        </linearGradient>
+      </defs>
+
+      <rect width="400" height="288" fill="url(#rd-deck-bg)" />
+
+      {/* pool */}
+      <rect x="0" y="100" width="400" height="80" rx="2" fill="url(#rd-pool)" />
+      {/* pool edge tile band */}
+      <rect x="0" y="100" width="400" height="6" fill="#7AB1D1" />
+      <rect x="0" y="174" width="400" height="6" fill="#2A6587" opacity="0.5" />
+      {/* ripples */}
+      <path d="M 30 140 Q 90 135 150 140 Q 210 145 270 140" stroke="#F7F8F9" strokeWidth="0.8" fill="none" opacity="0.4" />
+      <path d="M 60 160 Q 140 155 220 160 Q 300 165 380 160" stroke="#F7F8F9" strokeWidth="0.8" fill="none" opacity="0.3" />
+
+      {/* deck joints */}
+      <g stroke="rgba(43,58,71,0.12)" strokeWidth="0.8">
+        <line x1="0" y1="40" x2="400" y2="40" />
+        <line x1="0" y1="70" x2="400" y2="70" />
+        <line x1="0" y1="220" x2="400" y2="220" />
+        <line x1="0" y1="250" x2="400" y2="250" />
+      </g>
+
+      {/* two folded loungers — suggests family use without people */}
+      <g transform="translate(70, 200)">
+        <rect x="0" y="20" width="80" height="6" rx="2" fill="#586675" />
+        <rect x="0" y="0" width="80" height="22" rx="2" fill="#7AB1D1" />
+        <rect x="3" y="3" width="74" height="16" rx="1" fill="#A4D0E5" />
+        {/* legs */}
+        <line x1="6" y1="26" x2="6" y2="40" stroke="#586675" strokeWidth="2" />
+        <line x1="74" y1="26" x2="74" y2="40" stroke="#586675" strokeWidth="2" />
+      </g>
+      <g transform="translate(240, 210)">
+        <rect x="0" y="20" width="80" height="6" rx="2" fill="#586675" />
+        <rect x="0" y="0" width="80" height="22" rx="2" fill="#7AB1D1" />
+        <rect x="3" y="3" width="74" height="16" rx="1" fill="#A4D0E5" />
+        <line x1="6" y1="26" x2="6" y2="40" stroke="#586675" strokeWidth="2" />
+        <line x1="74" y1="26" x2="74" y2="40" stroke="#586675" strokeWidth="2" />
+      </g>
+
+      {/* small potted palm */}
+      <g transform="translate(195, 218)">
+        <rect x="-8" y="0" width="16" height="14" rx="1" fill="#A8956E" />
+        <path d="M0 0 Q -1 -10 -8 -15" stroke="#1F3D2B" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M0 0 Q  1 -10  8 -15" stroke="#1F3D2B" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M0 0 Q -4 -16  0 -22" stroke="#1F3D2B" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M0 0 Q  4 -16 -2 -22" stroke="#1F3D2B" strokeWidth="2" fill="none" strokeLinecap="round" />
+      </g>
+    </svg>
   );
 }
 
